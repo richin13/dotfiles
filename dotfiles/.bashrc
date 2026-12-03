@@ -623,23 +623,23 @@ function cc() {
 }
 
 function cx() {
-  local model="openai.gpt-6.1-sol"
+  local model="us.openai.gpt-6.2-sol"
   local yolo=false
   local cmd
 
   if (( $# > 2 )); then
-    printf 'Usage: cx [s|t|l] [yolo]\n' >&2
+    printf 'Usage: cx [a|s|t|l] [yolo]\n' >&2
     return 2
   fi
 
   case "${1:-s}" in
-    a|astra)   model="openai.gpt-6.1-astra" ;;
-    s|sol)   model="openai.gpt-6.1-sol" ;;
-    t|terra) model="openai.gpt-6-terra" ;;
-    l|luna)  model="openai.gpt-6-luna" ;;
+    a|astra) model="us.openai.gpt-6.2-astra" ;;
+    s|sol)   model="us.openai.gpt-6.2-sol" ;;
+    t|terra) model="us.openai.gpt-6.1-terra" ;;
+    l|luna)  model="us.openai.gpt-6-luna" ;;
     yolo)    yolo=true ;;
     *)
-      printf 'Invalid model: %s\nUsage: cx [s|t|l] [yolo]\n' "$1" >&2
+      printf 'Invalid model: %s\nUsage: cx [a|s|t|l] [yolo]\n' "$1" >&2
       return 2
       ;;
   esac
