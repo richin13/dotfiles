@@ -658,8 +658,8 @@ function cx() {
   AWS_PROFILE=${AWS_PROFILE_AI:-default} "${cmd[@]}"
 }
 
-function pi() { #: run pi with the default AWS profile, ignoring per-project AWS_PROFILE (e.g. mise.toml)
-  AWS_PROFILE=default command pi "$@"
+function pi() { #: run pi with the default AWS profile, ignoring per-project AWS_PROFILE (e.g. mise.toml); drops forced Bedrock cache points, which Amazon Ergo rejects
+  env -u AWS_BEDROCK_FORCE_CACHE AWS_PROFILE=default pi "$@"
 }
 
 eg() { #: env | grep with a pattern, ignoring case and showing results in color
